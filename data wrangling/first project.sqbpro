@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="chinook.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="3287"/><column_width id="4" width="0"/><expanded_item id="0" parent="0"/><expanded_item id="2" parent="0"/><expanded_item id="4" parent="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="albums" custom_title="0" dock_id="2" table="4,6:mainalbums"/><table title="albums" custom_title="0" dock_id="1" table="4,6:mainalbums"/><table title="tracks" custom_title="0" dock_id="3" table="4,6:maintracks"/><dock_state state="000000ff00000000fd000000010000000200000354000002c1fc0100000001fc00000000000003540000012200fffffffa000000020100000003fb000000160064006f0063006b00420072006f00770073006500310100000000ffffffff0000011500fffffffb000000160064006f0063006b00420072006f00770073006500320100000000ffffffff0000010d00fffffffb000000160064006f0063006b00420072006f00770073006500330100000000ffffffff0000012200ffffff000003540000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings><table schema="main" name="albums" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="63"/><column index="2" value="300"/><column index="3" value="59"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="customers" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="84"/><column index="2" value="75"/><column index="3" value="77"/><column index="4" value="251"/><column index="5" value="222"/><column index="6" value="112"/><column index="7" value="43"/><column index="8" value="89"/><column index="9" value="82"/><column index="10" value="114"/><column index="11" value="110"/><column index="12" value="156"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="genres" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="60"/><column index="2" value="105"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="invoice_items" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="94"/><column index="2" value="68"/><column index="3" value="59"/><column index="4" value="68"/><column index="5" value="64"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="media_types" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort><column index="1" mode="1"/></sort><column_widths><column index="1" value="91"/><column index="2" value="145"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="tracks" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="57"/><column index="2" value="300"/><column index="3" value="64"/><column index="4" value="92"/><column index="5" value="61"/><column index="6" value="300"/><column index="7" value="89"/><column index="8" value="62"/><column index="9" value="68"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table></browse_table_settings></tab_browse><tab_sql><sql name="SQL 1">SELECT * FROM customers;
+--select only the first name and customer ID from the TABLE
+SELECT FirstName, CustomerId from customers;
+-- try this
+select customerid, firstname from customers;
+--find albumID and title from albums
+SELECT AlbumId, Title from albums;
+--find name and genreid from genres
+select name, GenreId from genres;
+--find name and composer from tracks
+SELECT name, Composer from tracks;
+-- find customers from canada
+select FirstName, Country from customers WHERE Country = &quot;Canada&quot;;
+--find customerid, country, SupportRepId for customers (in canada) and (supportrepid is 3)
+--multiple conditions
+SELECT CustomerId, Country, SupportRepId FROM customers WHERE (Country = &quot;Canada&quot;) AND (SupportRepId = 3);
+--exercise 1; * is for all information
+SELECT * FROM tracks WHERE (MediaTypeId = 5) AND (GenreId = 2);
+-- the OR logic
+SELECT CustomerId,SupportRepId FROM customers WHERE (SupportRepId=3) or	(SupportRepId=4);
+--another way of doing the same thing
+SELECT CustomerId, SupportRepId FROM customers WHERE SupportRepId in (3,4,5);
+-- graded excersie
+SELECT DISTINCT BillingCountry from invoices;
+
+SELECT InvoiceId, CustomerId,  total FROM invoices where BillingCountry = &quot;Chile&quot; or BillingCountry = &quot;Brazil&quot; or BillingCountry = &quot;Argentina&quot;;
+
+</sql><sql name="sept 4th.sql*">SELECT TrackId, name, AlbumId, GenreId FROM tracks WHERE(GenreId in	(&quot;1&quot;, &quot;9&quot;, &quot;23&quot;));
+
+-- handle NULL
+SELECT * from customers
+WHERE (Company is NOT NULL) AND (State is NOT NULL);
+-- wild card
+SELECT * FROM customers WHERE FirstName like &quot;jo____&quot; ;
+
+SELECT * FROM customers WHERE Email like &quot;%@gmail.com&quot;;
+SELECT * FROM customers WHERE Email like &quot;%@a%&quot;;
+
+SELECT * FROM tracks WHERE name like &quot;%love%&quot; and Composer is  NULL;
+
+SELECT * FROM invoices WHERE total&gt;5;
+SELECT * FROM invoices WHERE (total &gt; 5) AND (total &lt; 10);
+SELECT * FROM invoices WHERE total BETWEEN 5 AND 10;
+
+SELECT * FROM tracks WHERE Milliseconds BETWEEN (3*60*1000) AND (4*60*1000);
+
+-- order by
+SELECT * FROM tracks WHERE Milliseconds BETWEEN (3*60*1000) AND (4*60*1000) ORDER by Milliseconds DESC;
+SELECT * FROM tracks WHERE Milliseconds BETWEEN (3*60*1000) AND (4*60*1000) ORDER by GenreId ASC , Milliseconds DESC;
+--LIMIT
+SELECT * FROM tracks  ORDER by Milliseconds DESC LIMIT 20;
+SELECT * FROM tracks  ORDER by Milliseconds  DESC LIMIT 10 OFFSET 10;
+-- excersie 1
+SELECT TrackId, name, AlbumId, GenreId FROM tracks WHERE Composer = &quot;Red Hot Chili Peppers&quot; ORDER by Milliseconds ASC LIMIT 5 offset 5;
+
+SELECT TrackId, Milliseconds, (CASE
+WHEN Milliseconds &gt; 300000 THEN &quot;Long&quot;
+WHEN Milliseconds &gt; 200000 THEN &quot;Medium&quot; 
+ELSE &quot;Short&quot;
+END) AS Class
+FROM tracks;
+
+SELECT InvoiceId, total, (CASE
+WHEN total&gt;10 THEN &quot;A&quot;
+WHEN total&gt;3 THEN &quot;B&quot;
+ELSE &quot;C&quot;
+END) as category
+FROM invoices
+</sql><current_tab id="1"/></tab_sql></sqlb_project>
